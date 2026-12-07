@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tudsl:2B:1.0",
+  "title": "TuDSL tunnel support design",
+  "description": "18 groups of a research candidate support design; not a verified original project design. Source values, candidate decisions and unknown information must remain distinct. Thickness/diameter mm; length/spacing m. Null is unknown, not absence or zero. Transport validity alone does not establish design completeness or engineering safety.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "support_type",
+    "rock_grade",
+    "shotcrete_grade",
+    "shotcrete_thickness",
+    "bolt_type",
+    "bolt_diameter",
+    "bolt_length",
+    "bolt_spacing",
+    "steel_arch_type",
+    "steel_arch_spacing",
+    "secondary_lining_grade",
+    "secondary_lining_thickness",
+    "invert_type",
+    "invert_grade",
+    "invert_thickness",
+    "excavation_method",
+    "mesh",
+    "pre_support"
+  ],
+  "properties": {
+    "support_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "支护设计标识/支护型号，不是洞型、断面族、钻爆法或施工类别。仅在输入或适用且有来源的目录明确给出标识时沿用；无适用项目目录时为候选方案创建明确的 PROPOSAL-... 标识，不得虚构原工程支护编号或声称候选编号匹配原设计。未知可为 null，但不完整。"
+    },
+    "rock_grade": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "围岩级别，优先逐字保留显式地质输入，仅将Ⅰ/Ⅱ/Ⅲ/Ⅳ/Ⅴ/Ⅵ规范为 I/II/III/IV/V/VI。输入缺失时为 null；不得由候选支护参数、洞型或常见设计反推成已核实地质。无单位。"
+    },
+    "shotcrete_grade": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "候选初期支护喷射混凝土强度等级，如 C25；不是厚度或二衬等级。若引用原值，必须来自明确适用来源；否则只是研究候选值。完整方案需明确非空等级，无单位。"
+    },
+    "shotcrete_thickness": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "description": "候选初期支护喷射混凝土设计厚度，单位 mm；完整方案需正的有限数值，不含单位文字，null 表示未知并导致不完整。"
+    },
+    "bolt_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "候选系统锚杆的具体型式/材料类别，不是锚杆直径或长度；不得将工程型号与通用类别互相冒认。完整方案需明确非空型式，无单位。"
+    },
+    "bolt_diameter": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "description": "候选系统锚杆公称直径，单位 mm；完整方案需正的有限数值。不是半径、间距或管壁厚度；null 为未知并导致不完整。"
+    },
+    "bolt_length": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "description": "候选系统锚杆设计长度，单位 m；完整方案需正的有限数值，null 为未知并导致不完整。"
+    },
+    "bolt_spacing": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "circumferential_m",
+        "longitudinal_m"
+      ],
+      "properties": {
+        "circumferential_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "系统锚杆沿隧道断面环向布置间距，单位 m；完整方案必需为正数，方向不可与纵向交换或在原文未标方向时猜测。"
+        },
+        "longitudinal_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "系统锚杆沿隧道轴线纵向布置间距，单位 m；完整方案必需为正数，null 为未知并导致不完整。"
+        }
+      },
+      "description": "候选系统锚杆布置的两个独立方向；完整方案需要环向和纵向均明确，数值单位 m。不能用单个未说明方向的间距代替。"
+    },
+    "steel_arch_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "候选钢拱架的具体截面/型式规格，不是支护设计编号。若明确不设置钢拱架，使用 none_explicit_in_source（legacy 显式不设置标记；候选语境仅表示候选决策，不证明原资料未设置）；此时间距为 null。未知为 null 并导致不完整。"
+    },
+    "steel_arch_spacing": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "description": "候选钢拱架沿隧道轴线纵向间距，单位 m。设置钢拱架时必需为正数；仅在 steel_arch_type 显式不设置时为 null 且适用性豁免；不能把未知当作不设置。"
+    },
+    "secondary_lining_grade": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "候选二次衬砌混凝土强度等级，如 C30；不是初支喷混凝土等级。完整方案需明确非空等级，无单位。"
+    },
+    "secondary_lining_thickness": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "description": "候选二次衬砌设计厚度，单位 mm；完整方案必需为正的有限数值，null 为未知并导致不完整。"
+    },
+    "invert_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "候选仰拱的具体结构/材料型式。若明确不设置仰拱，使用 none_explicit_in_source（legacy 显式不设置标记；候选语境不证明原资料）；此时 invert_grade、invert_thickness 必须为 null。未知型式为 null 并导致不完整。"
+    },
+    "invert_grade": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "候选仰拱混凝土强度等级；设置仰拱时必需明确。仅当 invert_type 显式不设置时可为 null 且适用性豁免；无单位。"
+    },
+    "invert_thickness": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "description": "候选仰拱设计厚度，单位 mm；设置仰拱时必需为正数。仅当 invert_type 显式不设置时可为 null 且适用性豁免。"
+    },
+    "excavation_method": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "候选开挖工法，统一中文：全断面法、台阶法、环形开挖预留核心土法、双侧壁导坑法、中隔壁法、交叉中隔壁法，或其他明确工法的实际名称。bench_cutting 仅对应台阶法，不等同环形开挖预留核心土法；CRD 对应交叉中隔壁法，CD 对应中隔壁法。不得根据输出是否匹配原设计改名。无单位；未知为 null 并导致不完整。"
+    },
+    "mesh": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "diameter_mm",
+        "circumferential_spacing_m",
+        "longitudinal_spacing_m",
+        "layers"
+      ],
+      "properties": {
+        "diameter_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "候选钢筋网钢筋公称直径，单位 mm；完整方案必需为正数。"
+        },
+        "circumferential_spacing_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "候选钢筋网环向网格间距，单位 m；完整方案必需为正数，不能与系统锚杆间距混用。"
+        },
+        "longitudinal_spacing_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "候选钢筋网纵向网格间距，单位 m；完整方案必需为正数，方向不明时不能猜测。"
+        },
+        "layers": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "候选钢筋网层数，无单位；完整方案必需为正整数，null 为未知并导致不完整。"
+        }
+      },
+      "description": "候选钢筋网的直径、两个方向网格间距与层数；完整方案必须逐项明确。当前协议无钢筋网不设置豁免，null 仍计为不完整。"
+    },
+    "pre_support": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "present",
+        "components"
+      ],
+      "properties": {
+        "present": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "候选超前支护三态决策：true 表示候选设置并必须给具体 components；false 表示候选明确不设置且 components=[]；null 表示未知并导致完整性失败。原资料未交代不等于 false。"
+        },
+        "components": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "location",
+              "design_parameters"
+            ],
+            "properties": {
+              "type": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "description": "该项候选超前支护的具体类型，如管棚/超前小导管/超前锚杆；不得用笼统的超前支护代替具体构件。无单位。"
+              },
+              "location": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "description": "该项候选超前支护的具体布置位置/范围，如拱部及其覆盖范围；不得将未知范围补写成原设计事实。无单位。"
+              },
+              "design_parameters": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": false,
+                "required": [
+                  "diameter_mm",
+                  "wall_thickness_mm",
+                  "length_m",
+                  "circumferential_spacing_m",
+                  "longitudinal_spacing_m",
+                  "angle_degrees",
+                  "overlap_m",
+                  "notes"
+                ],
+                "properties": {
+                  "diameter_mm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0,
+                    "description": "该超前支护构件公称直径/外径，单位 mm；candidate present=true 时每项必需为正数以明确物理尺寸，不能以 null 通过完整性检查。"
+                  },
+                  "wall_thickness_mm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0,
+                    "description": "管状超前支护构件壁厚，单位 mm；对管状候选应明确正数；实心杆件不适用时为 null，并在 notes 明确不适用。未知不能写成零。"
+                  },
+                  "length_m": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0,
+                    "description": "该超前支护构件的设计长度/支护到达距离，单位 m；candidate present=true 时每项必需为正数以明确作用长度，不能以 null 通过完整性检查。"
+                  },
+                  "circumferential_spacing_m": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0,
+                    "description": "该超前支护构件环向间距，单位 m；若适用应明确正数，不适用或未知为 null，并不得与系统锚杆间距混同。"
+                  },
+                  "longitudinal_spacing_m": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0,
+                    "description": "该超前支护构件沿隧道纵向的布置/施作间距，单位 m；若适用应明确正数，不适用或未知为 null。"
+                  },
+                  "angle_degrees": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "该超前支护构件外插/布置角，单位 degree；有限数值，基准与正负方向应在 notes 说明；未知可为 null，不能猜测为零。"
+                  },
+                  "overlap_m": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "description": "相邻超前支护循环的搭接长度，单位 m；适用时为非负有限数值，0 仅表示明确无搭接，未知为 null。"
+                  },
+                  "notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "description": "超前支护候选参数的来源、假设、角度基准及不适用项说明；不得把候选取值称为已核原设计。无补充说明时可为 null。"
+                  }
+                },
+                "description": "该超前支护候选构件的尺寸和作用范围。直径 diameter_mm 与长度 length_m 为完整性必需；管件还应明确壁厚。可选参数未知保持 null，不得填零。"
+              }
+            },
+            "description": "一项具体超前支护候选构件；需明确类型、位置、尺寸和长度。"
+          },
+          "description": "候选设置时为非空具体构件列表；候选明确不设置时仅为 []；未知可为 null 并导致完整性失败。"
+        }
+      },
+      "description": "超前支护候选方案的三态：设置 true/具体非空列表，不设置 false/[]，未知 null（或 present=null）并保留完整性失败。不可因原资料缺项而强制设置 false。"
+    }
+  }
+}

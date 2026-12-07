@@ -1,0 +1,7 @@
+# Optional constraints for the public artefact's Python 3.13 regression run.
+numpy==2.3.5
+jsonschema==4.25.0
+referencing==0.37.0
+jsonschema-specifications==2025.9.1
+attrs==25.4.0
+rpds-py==0.28.0

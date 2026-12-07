@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One public synthetic test case",
+  "description": "Independent conditions and two synthetic candidate designs for offline research. This envelope is a public fixture format; candidate designs use the TuDSL contract.",
+  "type": "object",
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^SYN(30|60)-[0-9]{3}$",
+      "description": "Synthetic fixture identifier unique across the two sets."
+    },
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "inner_width_m": {
+          "type": "number",
+          "description": "Tunnel inner width (m).",
+          "exclusiveMinimum": 0
+        },
+        "inner_height_m": {
+          "type": "number",
+          "description": "Tunnel inner height (m).",
+          "exclusiveMinimum": 0
+        },
+        "burial_depth_m": {
+          "type": "number",
+          "description": "Cover depth (m).",
+          "exclusiveMinimum": 0
+        },
+        "rock_grade": {
+          "enum": [
+            "III",
+            "IV",
+            "V"
+          ]
+        },
+        "cover_class": {
+          "enum": [
+            "深埋",
+            "浅埋"
+          ]
+        },
+        "section_family": {
+          "const": "drill_blast_main_bore"
+        },
+        "groundwater": {
+          "const": "dry_condition_assumed_no_water_pressure_model"
+        }
+      },
+      "required": [
+        "inner_width_m",
+        "inner_height_m",
+        "burial_depth_m",
+        "rock_grade",
+        "cover_class",
+        "section_family",
+        "groundwater"
+      ],
+      "additionalProperties": false
+    },
+    "physics_assumptions": {
+      "type": "object",
+      "properties": {
+        "W_inner_m": {
+          "type": "number",
+          "description": "Inner width (m), matching inputs.inner_width_m.",
+          "exclusiveMinimum": 0
+        },
+        "H_inner_m": {
+          "type": "number",
+          "description": "Inner height (m), matching inputs.inner_height_m.",
+          "exclusiveMinimum": 0
+        },
+        "H_cover_m": {
+          "type": "number",
+          "description": "Cover depth (m), matching inputs.burial_depth_m.",
+          "exclusiveMinimum": 0
+        },
+        "E_r_GPa": {
+          "type": "number",
+          "description": "Rock mass elastic modulus (GPa).",
+          "exclusiveMinimum": 0
+        },
+        "nu_r": {
+          "type": "number",
+          "description": "Rock mass Poisson ratio (dimensionless).",
+          "exclusiveMinimum": -1,
+          "exclusiveMaximum": 0.5
+        },
+        "c_r_MPa": {
+          "type": "number",
+          "description": "Rock mass cohesion (MPa).",
+          "minimum": 0
+        },
+        "phi_r_deg": {
+          "type": "number",
+          "description": "Rock mass friction angle (degrees).",
+          "minimum": 0,
+          "exclusiveMaximum": 90
+        },
+        "psi_r_deg": {
+          "type": "number",
+          "description": "Rock mass dilation angle (degrees).",
+          "exclusiveMinimum": -90,
+          "exclusiveMaximum": 90
+        },
+        "gamma_r_kNm3": {
+          "type": "number",
+          "description": "Rock unit weight (kN/m^3).",
+          "exclusiveMinimum": 0
+        },
+        "K0x": {
+          "type": "number",
+          "description": "First in-situ stress coefficient (dimensionless).",
+          "exclusiveMinimum": 0
+        },
+        "K0y": {
+          "type": "number",
+          "description": "Second in-situ stress coefficient (dimensionless).",
+          "exclusiveMinimum": 0
+        },
+        "L_advance_m": {
+          "type": "number",
+          "description": "Excavation advance length (m).",
+          "exclusiveMinimum": 0
+        },
+        "H_bench_m": {
+          "type": "number",
+          "description": "Bench height (m).",
+          "exclusiveMinimum": 0
+        },
+        "groundwater_model": {
+          "const": "not_modelled_dry_effective_stress_assumption"
+        }
+      },
+      "required": [
+        "W_inner_m",
+        "H_inner_m",
+        "H_cover_m",
+        "E_r_GPa",
+        "nu_r",
+        "c_r_MPa",
+        "phi_r_deg",
+        "psi_r_deg",
+        "gamma_r_kNm3",
+        "K0x",
+        "K0y",
+        "L_advance_m",
+        "H_bench_m",
+        "groundwater_model"
+      ],
+      "additionalProperties": false
+    },
+    "initial_design": {
+      "$ref": "tudsl.schema.json",
+      "description": "Synthetic primary starting proposal."
+    },
+    "supplementary_design": {
+      "$ref": "tudsl.schema.json",
+      "description": "Synthetic second starting proposal used by joint repair."
+    }
+  },
+  "required": [
+    "case_id",
+    "inputs",
+    "physics_assumptions",
+    "initial_design",
+    "supplementary_design"
+  ],
+  "additionalProperties": false
+}

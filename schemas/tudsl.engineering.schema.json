@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TuDSL candidate design for the 2D engineering workflow",
+  "description": "The 18-field TuDSL transport schema with the two material catalogues used in candidate generation and checking. Null still represents unknown.",
+  "allOf": [
+    {
+      "$ref": "tudsl.schema.json"
+    }
+  ],
+  "properties": {
+    "shotcrete_grade": {
+      "enum": [
+        "C20",
+        "C25",
+        "C30",
+        "C35",
+        "C40",
+        null
+      ]
+    },
+    "steel_arch_type": {
+      "enum": [
+        "I16",
+        "I18",
+        "I20a",
+        "I20b",
+        "none_explicit_in_source",
+        null
+      ]
+    }
+  }
+}
